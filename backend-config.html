@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configurazione Backend - EasyStore</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #00e6d1;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: rgba(0, 230, 209, 0.1);
+            border: 2px solid #00e6d1;
+            border-radius: 12px;
+            padding: 30px;
+        }
+        
+        h1 {
+            color: #00e6d1;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: rgba(0, 230, 209, 0.7);
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00e6d1;
+            font-weight: bold;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #00e6d1;
+            border-radius: 6px;
+            color: #00e6d1;
+            font-size: 14px;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: #ff2fb3;
+            box-shadow: 0 0 10px rgba(255, 47, 179, 0.3);
+        }
+        
+        .help-text {
+            font-size: 12px;
+            color: rgba(0, 230, 209, 0.6);
+            margin-top: 5px;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 25px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: #00e6d1;
+            color: #000;
+        }
+        
+        .btn-primary:hover {
+            background: #00b8a3;
+            box-shadow: 0 0 15px rgba(0, 230, 209, 0.5);
+        }
+        
+        .btn-secondary {
+            background: rgba(255, 47, 179, 0.2);
+            color: #ff2fb3;
+            border: 1px solid #ff2fb3;
+        }
+        
+        .btn-secondary:hover {
+            background: rgba(255, 47, 179, 0.3);
+        }
+        
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 6px;
+            display: none;
+        }
+        
+        .result.show {
+            display: block;
+        }
+        
+        .result.success {
+            background: rgba(0, 255, 0, 0.1);
+            border: 1px solid #00ff00;
+            color: #00ff00;
+        }
+        
+        .result.error {
+            background: rgba(255, 0, 0, 0.1);
+            border: 1px solid #ff0000;
+            color: #ff0000;
+        }
+        
+        .result.info {
+            background: rgba(0, 230, 209, 0.1);
+            border: 1px solid #00e6d1;
+            color: #00e6d1;
+        }
+        
+        .quick-links {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(0, 230, 209, 0.3);
+        }
+        
+        .quick-links h3 {
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        
+        .quick-link {
+            display: block;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(0, 230, 209, 0.3);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: #00e6d1;
+            transition: all 0.3s ease;
+        }
+        
+        .quick-link:hover {
+            background: rgba(0, 230, 209, 0.1);
+            border-color: #00e6d1;
+        }
+        
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            margin-right: 8px;
+            background: #ff0000;
+        }
+        
+        .status-indicator.online {
+            background: #00ff00;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Configurazione Backend</h1>
+        <p class="subtitle">Configura l'URL del backend per far funzionare l'app online</p>
+        
+        <div class="form-group">
+            <label for="backendUrl">URL Backend API</label>
+            <input type="text" id="backendUrl" 
+                   placeholder="https://easystore-backend.vercel.app/api"
+                   value="">
+            <div class="help-text">
+                Inserisci l'URL completo del backend (deve finire con /api)<br>
+                <strong>Esempi Vercel:</strong><br>
+                • https://easystore-backend.vercel.app/api<br>
+                • https://[nome-progetto].vercel.app/api<br><br>
+                <strong>Esempi Railway:</strong><br>
+                • https://easystore-backend.railway.app/api<br>
+                • https://easystore-backend-production.up.railway.app/api<br><br>
+                <strong>Come trovare l'URL Vercel:</strong><br>
+                1. Vai su <a href="https://vercel.com" target="_blank" style="color: #00e6d1;">vercel.com</a><br>
+                2. Apri il tuo progetto<br>
+                3. Vai su "Settings" → "Domains"<br>
+                4. Copia il dominio (es: easystore-backend.vercel.app)<br>
+                5. Aggiungi /api alla fine
+            </div>
+        </div>
+        
+        <div class="button-group">
+            <button class="btn-primary" id="testAndSaveBtn" onclick="testAndSave()">🧪 Testa e Salva</button>
+            <button class="btn-secondary" id="testOnlyBtn" onclick="testOnly()">🔍 Solo Test</button>
+        </div>
+        
+        <div id="result" class="result"></div>
+        
+        <div class="quick-links">
+            <h3>📚 Link Utili</h3>
+            <a href="test-backend.html" class="quick-link">🧪 Test Backend Avanzato</a>
+            <a href="index.html" class="quick-link">🏠 Torna all'App</a>
+            <a href="RISOLVI_BACKEND.md" class="quick-link">📖 Guida Risoluzione Problemi</a>
+        </div>
+    </div>
+
+    <script>
+        // Funzione helper per normalizzare URL (deve essere definita PRIMA)
+        function normalizeUrl(url) {
+            if (!url || typeof url !== 'string') return '';
+            // Rimuovi trailing slash
+            url = url.trim().replace(/\/+$/, '');
+            // Assicura che finisca con /api
+            if (!url.endsWith('/api')) {
+                url = url + '/api';
+            }
+            return url;
+        }
+
+        // Funzione per mostrare risultati
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('result');
+            if (!resultDiv) {
+                console.error('Elemento result non trovato!');
+                return;
+            }
+            resultDiv.textContent = message;
+            resultDiv.className = `result ${type} show`;
+        }
+
+        // Carica URL salvato
+        const savedUrl = localStorage.getItem('brain_backend_url') || 
+                        (window.EASYSTORE_CONFIG && window.EASYSTORE_CONFIG.API_URL) ||
+                        '';
+        if (savedUrl) {
+            const urlInput = document.getElementById('backendUrl');
+            if (urlInput) {
+                urlInput.value = savedUrl;
+            }
+        }
+
+        async function testOnly() {
+            const urlInput = document.getElementById('backendUrl');
+            if (!urlInput) {
+                showResult('❌ Errore: campo URL non trovato', 'error');
+                return;
+            }
+
+            let url = urlInput.value.trim();
+            if (!url) {
+                showResult('❌ Inserisci un URL backend', 'error');
+                return;
+            }
+
+            // Normalizza URL
+            url = normalizeUrl(url);
+            urlInput.value = url;
+            document.getElementById('backendUrl').value = url;
+
+            showResult(`🔄 Test in corso...\n\nURL testato: ${url}/status`, 'info');
+
+            // Prova anche varianti se è Railway o Vercel
+            const urlsToTry = [url];
+            if (url.includes('railway.app')) {
+                // Prova varianti Railway
+                const baseUrl = url.replace('/api', '').replace(/\/+$/, '');
+                urlsToTry.push(
+                    baseUrl + '/api',
+                    baseUrl.replace('.railway.app', '.up.railway.app') + '/api',
+                    baseUrl.replace('.up.railway.app', '.railway.app') + '/api'
+                );
+            } else if (url.includes('vercel.app')) {
+                // Vercel di solito ha un solo formato, ma proviamo comunque
+                const baseUrl = url.replace('/api', '').replace(/\/+$/, '');
+                urlsToTry.push(baseUrl + '/api');
+            }
+
+            for (const testUrl of urlsToTry) {
+                try {
+                    const statusUrl = testUrl.endsWith('/status') ? testUrl : `${testUrl}/status`;
+                    showResult(`🔄 Test in corso...\n\nURL testato: ${statusUrl}`, 'info');
+
+                    const response = await fetch(statusUrl, {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json'
+                        },
+                        signal: AbortSignal.timeout(10000) // 10 secondi
+                    });
+
+                    if (response.ok || response.status === 200 || response.status === 503) {
+                        const data = await response.json();
+                        showResult(`✅ Backend raggiungibile!\n\nURL: ${testUrl}\n\nRisposta:\n${JSON.stringify(data, null, 2)}`, 'success');
+                        // Aggiorna l'input con l'URL funzionante
+                        document.getElementById('backendUrl').value = testUrl;
+                        return;
+                    } else {
+                        // Prova il prossimo URL
+                        continue;
+                    }
+                } catch (error) {
+                    // Analizza l'errore in dettaglio
+                    let errorDetails = `❌ Errore connessione:\n\nURL testato: ${testUrl}/status\n\n`;
+                    
+                    if (error.name === 'AbortError' || error.message.includes('timeout')) {
+                        errorDetails += `⏱️ TIMEOUT: Il backend non risponde entro 10 secondi\n\n`;
+                        errorDetails += `Possibili cause:\n`;
+                        errorDetails += `- Backend offline o in fase di avvio\n`;
+                        errorDetails += `- URL errato\n`;
+                        errorDetails += `- Problemi di rete\n\n`;
+                    } else if (error.message.includes('CORS') || error.message.includes('Access-Control')) {
+                        errorDetails += `🚫 ERRORE CORS: Il backend non permette richieste da questo dominio\n\n`;
+                        errorDetails += `Soluzione:\n`;
+                        errorDetails += `1. Vai su Railway → Variables\n`;
+                        errorDetails += `2. Aggiungi CORS_ORIGIN=${window.location.origin}\n`;
+                        errorDetails += `3. Fai redeploy del backend\n\n`;
+                        errorDetails += `Vedi FIX_CORS_RAILWAY.md per dettagli\n\n`;
+                    } else if (error.message.includes('Failed to fetch') || error.message.includes('NetworkError')) {
+                        errorDetails += `🌐 ERRORE RETE: Impossibile raggiungere il backend\n\n`;
+                        errorDetails += `Possibili cause:\n`;
+                        errorDetails += `- Backend non deployato su Railway\n`;
+                        errorDetails += `- URL errato (verifica su Railway → Settings → Networking)\n`;
+                        errorDetails += `- Backend offline\n\n`;
+                        errorDetails += `💡 Suggerimento: Apri ${testUrl}/status direttamente nel browser per verificare\n\n`;
+                    } else {
+                        errorDetails += `Errore: ${error.message}\n\n`;
+                    }
+                    
+                    errorDetails += `🔍 Debug:\n`;
+                    errorDetails += `- Tipo errore: ${error.name}\n`;
+                    errorDetails += `- Messaggio: ${error.message}\n`;
+                    
+                    // Se non è l'ultimo URL, continua
+                    if (testUrl !== urlsToTry[urlsToTry.length - 1]) {
+                        continue;
+                    }
+                    
+                    // Se è l'ultimo URL, mostra l'errore
+                    showResult(errorDetails, 'error');
+                    
+                    // Aggiungi link per test diretto
+                    setTimeout(() => {
+                        const testLink = document.createElement('a');
+                        testLink.href = `${testUrl}/status`;
+                        testLink.target = '_blank';
+                        testLink.textContent = `🔗 Testa ${testUrl}/status nel browser`;
+                        testLink.className = 'btn-secondary';
+                        testLink.style.cssText = 'display: block; text-align: center; margin-top: 15px; text-decoration: none; padding: 12px;';
+                        document.getElementById('result').appendChild(testLink);
+                    }, 500);
+                }
+            }
+        }
+
+        async function testAndSave() {
+            const urlInput = document.getElementById('backendUrl');
+            if (!urlInput) {
+                showResult('❌ Errore: campo URL non trovato', 'error');
+                return;
+            }
+
+            let url = urlInput.value.trim();
+            if (!url) {
+                showResult('❌ Inserisci un URL backend', 'error');
+                return;
+            }
+
+            // Verifica formato URL
+            if (!url.startsWith('http://') && !url.startsWith('https://')) {
+                showResult('❌ URL deve iniziare con http:// o https://', 'error');
+                return;
+            }
+
+            // Normalizza URL
+            url = normalizeUrl(url);
+            urlInput.value = url;
+
+            showResult(`🔄 Test in corso...\n\nURL: ${url}/status`, 'info');
+
+            // Prova anche varianti se è Railway o Vercel
+            const urlsToTry = [url];
+            if (url.includes('railway.app')) {
+                const baseUrl = url.replace('/api', '').replace(/\/+$/, '');
+                urlsToTry.push(
+                    baseUrl.replace('.railway.app', '.up.railway.app') + '/api',
+                    baseUrl.replace('.up.railway.app', '.railway.app') + '/api'
+                );
+            } else if (url.includes('vercel.app')) {
+                // Vercel di solito ha un solo formato
+                const baseUrl = url.replace('/api', '').replace(/\/+$/, '');
+                urlsToTry.push(baseUrl + '/api');
+            }
+
+            let workingUrl = null;
+            let lastError = null;
+
+            for (const testUrl of urlsToTry) {
+                try {
+                    const statusUrl = testUrl.endsWith('/status') ? testUrl : `${testUrl}/status`;
+                    showResult(`🔄 Test in corso...\n\nURL: ${statusUrl}`, 'info');
+
+                    const response = await fetch(statusUrl, {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json'
+                        },
+                        signal: AbortSignal.timeout(10000) // 10 secondi
+                    });
+
+                    if (response.ok || response.status === 200 || response.status === 503) {
+                        workingUrl = testUrl;
+                        break; // Trovato URL funzionante
+                    } else if (response.status === 503) {
+                        // 503 è accettabile, backend online ma con problemi
+                        workingUrl = testUrl;
+                        break;
+                    }
+                } catch (error) {
+                    lastError = error;
+                    // Continua a provare altri URL
+                    continue;
+                }
+            }
+
+            if (workingUrl) {
+                // Usa l'URL funzionante
+                url = workingUrl;
+                document.getElementById('backendUrl').value = url;
+
+                try {
+                    const response = await fetch(`${url}/status`, {
+                        method: 'GET',
+                        headers: {
+                            'Accept': 'application/json'
+                        },
+                        signal: AbortSignal.timeout(10000)
+                    });
+
+                    if (response.ok || response.status === 200 || response.status === 503) {
+                    const data = await response.json();
+                    
+                    // Salva in tutti i posti possibili
+                    localStorage.setItem('brain_backend_url', url);
+                    
+                    // Salva in config.js (aggiorna il file)
+                    if (!window.EASYSTORE_CONFIG) {
+                        window.EASYSTORE_CONFIG = {};
+                    }
+                    window.EASYSTORE_CONFIG.API_URL = url;
+                    
+                    // Salva anche in window.API_URL
+                    window.API_URL = url;
+                    
+                    // Salva lista URL provati
+                    const savedURLs = JSON.parse(localStorage.getItem('brain_backend_urls') || '[]');
+                    if (!savedURLs.includes(url)) {
+                        savedURLs.unshift(url);
+                        localStorage.setItem('brain_backend_urls', JSON.stringify(savedURLs.slice(0, 5)));
+                    }
+                    
+                    showResult(`✅ Backend configurato con successo!\n\nURL: ${url}\n\nRisposta:\n${JSON.stringify(data, null, 2)}\n\nOra ricarica l'app principale!`, 'success');
+                    
+                    // Mostra link per tornare all'app
+                    setTimeout(() => {
+                        const link = document.createElement('a');
+                        link.href = 'index.html';
+                        link.textContent = '🔄 Ricarica App';
+                        link.className = 'btn-primary';
+                        link.style.cssText = 'display: block; text-align: center; margin-top: 15px; text-decoration: none; padding: 12px;';
+                        document.getElementById('result').appendChild(link);
+                    }, 1000);
+                    
+                } else if (response.status === 503) {
+                    // 503 = Service Unavailable - backend online ma con problemi
+                    const errorText = await response.text();
+                    let errorData;
+                    try {
+                        errorData = JSON.parse(errorText);
+                    } catch {
+                        errorData = { error: errorText || 'Service Unavailable' };
+                    }
+                    
+                    showResult(`⚠️ Backend online ma con problemi (503):\n\n${JSON.stringify(errorData, null, 2)}\n\nPossibili cause:\n- Backend in fase di avvio\n- Database non connesso (normale, l'app funziona comunque)\n- Errore temporaneo\n\n✅ L'URL è corretto! L'app può funzionare comunque.\n\nVuoi salvare comunque questo URL?`, 'error');
+                    
+                    // Aggiungi pulsante per salvare comunque
+                    setTimeout(() => {
+                        const saveAnywayBtn = document.createElement('button');
+                        saveAnywayBtn.textContent = '💾 Salva Comunque';
+                        saveAnywayBtn.className = 'btn-primary';
+                        saveAnywayBtn.style.cssText = 'width: 100%; margin-top: 10px;';
+                        saveAnywayBtn.onclick = () => {
+                            localStorage.setItem('brain_backend_url', url);
+                            window.API_URL = url;
+                            if (!window.EASYSTORE_CONFIG) window.EASYSTORE_CONFIG = {};
+                            window.EASYSTORE_CONFIG.API_URL = url;
+                            showResult('✅ URL salvato! L\'app proverà a usarlo comunque.', 'success');
+                        };
+                        document.getElementById('result').appendChild(saveAnywayBtn);
+                    }, 500);
+                    
+                } else {
+                    showResult(`⚠️ Backend risponde ma con errore:\n\nStatus: ${response.status}\n\nControlla che il backend sia configurato correttamente.`, 'error');
+                }
+                } catch (error) {
+                    // Questo non dovrebbe mai accadere, ma gestiamolo comunque
+                    showResult(`❌ Errore dopo aver trovato URL funzionante:\n\n${error.message}`, 'error');
+                }
+            } else {
+                // Nessun URL funzionante trovato
+                let errorDetails = `❌ Nessun backend raggiungibile!\n\n`;
+                errorDetails += `URL provati:\n`;
+                urlsToTry.forEach(u => errorDetails += `- ${u}/status\n`);
+                errorDetails += `\n`;
+                
+                if (lastError) {
+                    if (lastError.name === 'AbortError' || lastError.message.includes('timeout')) {
+                        errorDetails += `⏱️ TIMEOUT: Il backend non risponde\n\n`;
+                    } else if (lastError.message.includes('CORS') || lastError.message.includes('Access-Control')) {
+                        errorDetails += `🚫 ERRORE CORS\n\n`;
+                        errorDetails += `Soluzione:\n`;
+                        errorDetails += `1. Vai su Railway → Variables\n`;
+                        errorDetails += `2. Aggiungi CORS_ORIGIN=${window.location.origin}\n`;
+                        errorDetails += `3. Fai redeploy\n\n`;
+                    } else if (lastError.message.includes('Failed to fetch')) {
+                        errorDetails += `🌐 ERRORE RETE: Backend non raggiungibile\n\n`;
+                        errorDetails += `Verifica:\n`;
+                        errorDetails += `- Backend deployato su Railway?\n`;
+                        errorDetails += `- URL corretto? (Railway → Settings → Networking)\n`;
+                        errorDetails += `- Backend online? (controlla Railway → Deployments)\n\n`;
+                    } else {
+                        errorDetails += `Errore: ${lastError.message}\n\n`;
+                    }
+                }
+                
+                errorDetails += `💡 Suggerimenti:\n`;
+                errorDetails += `- Apri ${urlsToTry[0]}/status direttamente nel browser\n`;
+                errorDetails += `- Verifica che il backend sia deployato su Railway\n`;
+                errorDetails += `- Controlla i log su Railway → View Logs\n`;
+                
+                showResult(errorDetails, 'error');
+                
+                // Aggiungi link per test diretto
+                setTimeout(() => {
+                    const testLink = document.createElement('a');
+                    testLink.href = `${urlsToTry[0]}/status`;
+                    testLink.target = '_blank';
+                    testLink.textContent = `🔗 Testa ${urlsToTry[0]}/status nel browser`;
+                    testLink.className = 'btn-secondary';
+                    testLink.style.cssText = 'display: block; text-align: center; margin-top: 15px; text-decoration: none; padding: 12px;';
+                    document.getElementById('result').appendChild(testLink);
+                }, 500);
+            }
+        }
+
+        // Test automatico se c'è un URL salvato
+        if (savedUrl) {
+            setTimeout(() => {
+                testOnly();
+            }, 500);
+        }
+
+        // Debug: verifica che tutto sia caricato
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('✅ backend-config.html caricato');
+            const urlInput = document.getElementById('backendUrl');
+            const testBtn = document.getElementById('testAndSaveBtn');
+            const testOnlyBtn = document.getElementById('testOnlyBtn');
+            
+            if (!urlInput) {
+                console.error('❌ Campo URL non trovato!');
+            } else {
+                console.log('✅ Campo URL trovato');
+                // Aggiungi listener per Enter
+                urlInput.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        testAndSave();
+                    }
+                });
+            }
+            
+            if (!testBtn) {
+                console.error('❌ Pulsante "Testa e Salva" non trovato!');
+            } else {
+                console.log('✅ Pulsante "Testa e Salva" trovato');
+                // Aggiungi anche listener come backup
+                testBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    testAndSave();
+                });
+            }
+            
+            if (!testOnlyBtn) {
+                console.error('❌ Pulsante "Solo Test" non trovato!');
+            } else {
+                console.log('✅ Pulsante "Solo Test" trovato');
+                // Aggiungi anche listener come backup
+                testOnlyBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    testOnly();
+                });
+            }
+            
+            // Test iniziale
+            console.log('🔍 Test iniziale: inserisci un URL e clicca "Testa e Salva"');
+        });
+    </script>
+</body>
+</html>
+

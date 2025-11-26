@@ -1,0 +1,15 @@
+{
+  "name": "easystore-app",
+  "version": "1.0.0",
+  "description": "EasyStore App - Frontend e Backend",
+  "scripts": {
+    "start": "cd backend && npm start",
+    "dev": "cd backend && npm run dev",
+    "install-backend": "cd backend && npm install"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
+
+

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="EasyStore - Community social network">
+<meta name="theme-color" content="#00e6d1">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="EasyStore">
+<meta name="mobile-web-app-capable" content="yes">
+
+<!-- PWA Manifest -->
+<link rel="manifest" href="manifest.json">
+
+<!-- Favicon e icone -->
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+
+<!-- Preconnect per performance -->
+<link rel="preconnect" href="http://localhost:3001">
+
+<title>EasyStore - Loading</title>
+<link rel="stylesheet" href="loading.css">
+</head>
+<body>
+<div class="tiles-container"></div>
+
+<div class="loading-content">
+    <div class="logo-orb">
+        <img src="logo.png" alt="EasyStore logo" onerror="this.src='placeholder.png'">
+    </div>
+    <h1 class="glitch-text" data-text="EASYSTORE">EASYSTORE</h1>
+    <div class="progress-container">
+        <div class="progress-bar"></div>
+    </div>
+</div>
+
+<!-- Configurazione API -->
+<script src="config.js"></script>
+<script>
+  // Carica URL salvato da backend-config.html (priorità massima)
+  const savedBackendUrl = localStorage.getItem('brain_backend_url');
+  if (savedBackendUrl) {
+    window.API_URL = savedBackendUrl;
+    if (window.EASYSTORE_CONFIG) {
+      window.EASYSTORE_CONFIG.API_URL = savedBackendUrl;
+    }
+  } else if (window.EASYSTORE_CONFIG && window.EASYSTORE_CONFIG.API_URL) {
+    // Usa URL da config.js
+    window.API_URL = window.EASYSTORE_CONFIG.API_URL;
+  }
+</script>
+
+<script src="api-client.js"></script>
+<script src="brain.js"></script>
+<script src="loading.js"></script>
+
+<!-- Service Worker Registration -->
+<script>
+// Registra Service Worker per PWA
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/service-worker.js')
+      .then((registration) => {
+        console.log('✅ Service Worker registrato:', registration.scope);
+        
+        // Controlla aggiornamenti
+        registration.addEventListener('updatefound', () => {
+          const newWorker = registration.installing;
+          newWorker.addEventListener('statechange', () => {
+            if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+              // Nuova versione disponibile
+              if (confirm('Nuova versione disponibile! Ricaricare la pagina?')) {
+                window.location.reload();
+              }
+            }
+          });
+        });
+      })
+      .catch((error) => {
+        console.error('❌ Errore registrazione Service Worker:', error);
+      });
+  });
+}
+
+// Gestione installazione PWA
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  // Previeni il prompt automatico
+  e.preventDefault();
+  deferredPrompt = e;
+  
+  // Mostra un bottone personalizzato per installare
+  console.log('📱 App installabile!');
+  
+  // Puoi aggiungere qui un bottone personalizzato nell'UI
+  // Esempio: mostraBottoneInstalla();
+});
+
+// Funzione per installare l'app (chiamabile da un bottone)
+window.installApp = async () => {
+  if (!deferredPrompt) {
+    alert('L\'app è già installata o non è installabile');
+    return;
+  }
+  
+  deferredPrompt.prompt();
+  const { outcome } = await deferredPrompt.userChoice;
+  console.log(`Scelta utente: ${outcome}`);
+  deferredPrompt = null;
+};
+
+// Rileva se l'app è già installata
+window.addEventListener('appinstalled', () => {
+  console.log('✅ App installata con successo!');
+  deferredPrompt = null;
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
